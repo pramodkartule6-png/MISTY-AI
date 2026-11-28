@@ -35,11 +35,19 @@ jobs:
         with:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
+      - name: Install AIDL
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "build-tools;35.0.0" "platforms;android-35"
+          echo "$ANDROID_HOME/build-tools/35.0.0" >> $GITHUB_PATH
+          test -x "$ANDROID_HOME/build-tools/35.0.0/aidl"
+          echo "AIDL FOUND"
+
       - name: Set Android SDK path
         run: |
           echo "ANDROIDSDK=$ANDROID_HOME" >> $GITHUB_ENV
+          echo "ANDROIDSDKROOT=$ANDROID_HOME" >> $GITHUB_ENV
           echo "$ANDROID_HOME/build-tools/35.0.0" >> $GITHUB_PATH
-          test -x "$ANDROID_HOME/build-tools/35.0.0/aidl"
 
       - name: Install Buildozer
         run: |
@@ -53,4 +61,6 @@ jobs:
         with:
           name: MISTY-APK
           path: bin/*.apk
+
+   
 
