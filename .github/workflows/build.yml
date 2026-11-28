@@ -34,7 +34,11 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: 'cmdline-tools;latest,platform-tools,platforms;android-35,build-tools;35.0.0'
+          packages: 'cmdline-tools;latest,platform-tools,platforms;android-35,build-tools;35.0.0'      
+
+      - name: Accept Android Licenses
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/16.0/bin/sdkmanager --licenses
 
       - name: Fix SDK Manager Path
         run: |
