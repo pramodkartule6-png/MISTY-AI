@@ -30,10 +30,32 @@ jobs:
             autoconf libtool pkg-config zlib1g-dev \
             libncurses5-dev libffi-dev libssl-dev
 
+  
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+          packages: 'cmdline-tools;latest,platform-tools,platforms;android-35,build-tools;35.0.0'
+
+      - name: Fix SDK Manager Path
+        run: |
+          SDK="$ANDROID_HOME"
+          mkdir -p "$SDK/tools/bin"
+
+          SDKMANAGER=$(find "$SDK/cmdline-tools" -type f -name sdkmanager | head -n 1)
+
+          if [ -z "$SDKMANAGER" ]; then
+            echo "sdkmanager not found"
+            exit 1
+          fi
+
+          ln -sf "$SDKMANAGER" "$SDK/tools/bin/sdkmanager"
+
+          chmod +x "$SDK/tools/bin/sdkmanager"
+
+          "$SDK/tools/bin/sdkmanager" --version
+
+          test -x "$SDK/build-tools/35.0.0/aidl"
+          echo "AIDL FOUND SUCCESSFULLY"
 
       - name: Install AIDL
         run: |
